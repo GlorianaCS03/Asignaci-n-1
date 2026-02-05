@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <link rel="stylesheet" href="style.css" type="text/css"/>
+    <link rel="stylesheet" href="style.css" type="text/css">
+
+
+    <meta charset="UTF-8">
+    <title>Formulario de Registro</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f6ff;
+        }
+
+        .contenedor {
+            width: 400px;
+            margin: 40px auto;
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #3f51b5;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .radio-group input,
+        .checkbox-group input {
+            width: auto;
+        }
+
+        .botones {
+            text-align: center;
+        }
+
+        input[type="submit"] {
+            background-color: #3f51b5;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        input[type="reset"] {
+            background-color: #9e9e9e;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        .resultado {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8eaf6;
+            border-radius: 8px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+
+<div class="contenedor">
+    <h1>Registro de Usuarios</h1>
+
+    <form onsubmit="mostrarComentario(event)">
+
+        <label>Nombre completo:</label>
+        <input type="text" name="nombre" placeholder="Ingrese su nombre" required>
+
+        <label>Correo electrónico:</label>
+        <input type="email" name="correo" placeholder="ejemplo@correo.com" required>
+
+       <label>Contraseña:</label>
+       <input type="password" name="clave"
+       placeholder="Mínimo 8 caracteres, 1 mayúscula y 1 número"
+       pattern="(?=.*[A-Z])(?=.*[a-z])(?=.*[0-9]).{8,}"
+       title="Debe contener al menos 8 caracteres, una mayúscula, una minúscula y un número"
+       required>
+
+
+        <label>Edad:</label>
+        <input type="number" name="edad" required>
+
+        <label>Género:</label>
+        <div class="radio-group">
+            <input type="radio" name="genero" value="Masculino" required> Masculino
+            <input type="radio" name="genero" value="Femenino"> Femenino
+            <input type="radio" name="genero" value="Otro"> Otro
+        </div>
+        
+        <br>
+
+        <div class="checkbox-group">
+            <input type="checkbox" name="terminos" required>
+            Acepto los términos y condiciones del formulario
+       </div>
+
+        <br>
+
+        <label>Tipo de usuario:</label>
+        <select name="rol" required>
+            <option value="">Seleccione</option>
+            <option>Estudiante</option>
+            <option>Docente</option>
+            <option>Administrativo</option>
+        </select>
+
+        <label>Comentarios:</label>
+        <textarea id="comentarios" name="comentarios"
+                  placeholder="Escriba su comentario"></textarea>
+
+        <div class="botones">
+            <input type="submit" value="Enviar">
+            <input type="reset" value="Limpiar">
+        </div>
+    </form>
+
+    <!-- Donde se mostrará el comentario -->
+    <div class="resultado" id="resultado">
+        <h3>Comentario enviado:</h3>
+        <p id="textoComentario"></p>
+    </div>
+</div>
+
+<script>
+    function mostrarComentario(event) {
+        event.preventDefault();
+
+        let comentario = document.getElementById("comentarios").value;
+
+        document.getElementById("textoComentario").textContent = comentario;
+        document.getElementById("resultado").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
